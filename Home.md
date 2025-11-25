@@ -38,3 +38,30 @@ Install-WindowsUpdate -KBArticleID KB5034441 -AcceptAll
 > Ici Par exemple c'est pour faire une mise a jour spécifique 
 
  
+## Pour savoir édit des GPO sur des groupes (non local) voici qlq commandes utiles (sur serveur Windows) : 
+
+### Installer AD DS (rôle Active Directory Domain Services)
+
+```powershell
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+```
+
+### Installer les outils GPO (Group Policy Management)
+
+```powershell
+Install-WindowsFeature GPMC
+```
+> Cette commande installe `gpmc.msc`.
+
+
+```powershell
+Install-WindowsFeature AD-Domain-Services, GPMC -IncludeManagementTools
+```
+
+### Créer un nouveau domaine AD (si c’est la première fois)
+
+```powershell
+Install-ADDSForest -DomainName "tondomaine.local" -DomainNetbiosName "TONDOMAINE"
+```
+
+
